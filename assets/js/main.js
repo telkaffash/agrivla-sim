@@ -138,7 +138,14 @@
   }
 
   function markMissing(box) {
-    if (!box || box.classList.contains("placeholder")) return;
+    if (!box || box.classList.contains("placeholder") || box.classList.contains("still")) return;
+    const video = box.querySelector("video");
+    const poster = video && video.getAttribute("poster");
+    if (poster && box.closest(".example")) {
+      box.classList.add("still");
+      box.innerHTML = '<img src="' + poster + '" alt="">';
+      return;
+    }
     box.classList.add("placeholder");
     const preset = box.closest(".example");
     const condition = box.closest(".condition");
