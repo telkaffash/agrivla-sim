@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AgriVLA-Sim: Simulating the Field for Agricultural Robot Learning</title>
+    <meta
+      name="description"
+      content="Weather, light and terrain for agricultural robot learning in simulation, seeded and recorded with every episode."
+    />
+    <meta property="og:title" content="AgriVLA-Sim" />
+    <meta property="og:description" content="Simulating the field for agricultural robot learning." />
+    <meta property="og:type" content="website" />
+    <link rel="preload" href="assets/media/hero.mp4" as="video" type="video/mp4" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <header class="hero-video">
+      <div class="hero container">
+        <h1><b>AgriVLA-Sim:</b> Simulating the Field for Agricultural Robot Learning</h1>
+        <p class="authors"><span>Authors to be added</span></p>
+        <nav class="buttons" aria-label="Project links">
+          <button class="btn" type="button" data-soon="The paper will be available soon.">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 3v5h5" /></svg>Paper
+          </button>
+          <button class="btn" type="button" data-soon="The code will be available soon.">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"
+              /></svg
+            >Code
+          </button>
+        </nav>
+        <p class="soon" id="soon" role="status" aria-live="polite"></p>
+      </div>
+
+      <div
+        class="hero-media"
+        data-focus="0:0.50,0.54 0.67:0.52,0.55 1.17:0.50,0.58 1.67:0.47,0.64 2.17:0.46,0.69 2.84:0.47,0.68"
+      >
+        <video muted playsinline preload="auto" poster="assets/media/hero.jpg" aria-hidden="true">
+          <source src="assets/media/hero.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-fade" aria-hidden="true"></div>
+        <div class="hero-notes">
+          <p data-from="0" data-to="0.34">Most robots learn inside fancy labs.</p>
+          <p data-from="0.36" data-to="1.01">Take it outside, and it all falls apart.</p>
+        </div>
+      </div>
+      <p class="scroll-hint" aria-hidden="true">Scroll</p>
+    </header>
+
+    <section class="intro">
+      <div class="container">
+        <p class="subtitle">
+          <b>AgriVLA-Sim</b> brings the outdoors into robot learning: weather, light and ground, seeded and recorded
+          with every episode.
+        </p>
+      </div>
+    </section>
+    <section id="why" class="band">
+      <div class="container">
+        <h2>Why AgriVLA-Sim?</h2>
+        <div class="text">
+          <p>
+            Robots often learn from demonstrations collected indoors, under steady lighting and on clean, flat floors.
+            These demonstrations capture little of the challenges agricultural robots encounter.
+          </p>
+          <p>
+            AgriVLA-Sim adds these challenges to existing simulation scenes, so robot policies can be trained and
+            evaluated under controlled, repeatable conditions that resemble real outdoor field conditions.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section id="conditions">
+      <div class="container">
+        <h2>Layer Conditions on Your Scene</h2>
+        <div class="text">
+          <p>
+            Each condition is one building block. Add them on top of your own scene to simulate outdoor variability and
+            challenges. Control each with its parameters, or define new conditions.
+          </p>
+        </div>
+      </div>
+      <div class="container wide">
+        <div class="condition-grid">
+          <figure class="condition" id="condition-light" data-kind="light">
+            <template class="condition-info"
+              ><div class="view-group">
+                <h4>Parameters</h4>
+                <ul class="params">
+                  <li><code>sun.intensity</code><em>renderer units</em></li>
+                  <li><code>sky.intensity</code><em>renderer units</em></li>
+                  <li><code>sun.rotation_xyz_deg</code><em>deg</em></li>
+                  <li><code>sun.color</code><em>RGB</em></li>
+                </ul>
+              </div></template
+            >
+            <div class="media loop">
+              <video muted loop playsinline preload="metadata" poster="assets/media/conditions/light.jpg">
+                <source src="assets/media/conditions/light.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <figcaption><h3>Light</h3></figcaption>
+          </figure>
+          <figure class="condition" id="condition-terrain" data-kind="terrain">
+            <template class="condition-info"
+              ><div class="view-group">
+                <h4>Parameters</h4>
+                <ul class="params">
+                  <li><code>amplitude_m</code><em>m</em></li>
+                  <li><code>wavelength_m</code><em>m</em></li>
+                  <li><code>octaves</code><em>count</em></li>
+                  <li><code>persistence</code><em>0 to 1</em></li>
+                </ul>
+              </div></template
+            >
+            <div class="media loop">
+              <video muted loop playsinline preload="metadata" poster="assets/media/conditions/terrain.jpg">
+                <source src="assets/media/conditions/terrain.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <figcaption><h3>Terrain</h3></figcaption>
+          </figure>
+          <figure class="condition" id="condition-rain" data-kind="rain">
+            <template class="condition-info"
+              ><div class="view-group">
+                <h4>Parameters</h4>
+                <ul class="params">
+                  <li><code>rain.rate_mm_h</code><em>mm/h</em></li>
+                  <li><code>wetness.initial_fraction</code><em>0 to 1</em></li>
+                </ul>
+              </div></template
+            >
+            <div class="media loop">
+              <video muted loop playsinline preload="metadata" poster="assets/media/conditions/rain.jpg">
+                <source src="assets/media/conditions/rain.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <figcaption><h3>Rain</h3></figcaption>
+          </figure>
+          <figure class="condition" id="condition-wind" data-kind="wind">
+            <template class="condition-info"
+              ><div class="view-group">
+                <h4>Parameters</h4>
+                <ul class="params">
+                  <li><code>wind.speed_m_s</code><em>m/s</em></li>
+                </ul>
+              </div></template
+            >
+            <div class="media loop">
+              <video muted loop playsinline preload="metadata">
+                <source src="assets/media/conditions/wind.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <figcaption><h3>Wind</h3></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="band">
+      <div class="container">
+        <h2>How It Works</h2>
+        <figure
+          class="system"
+          id="system"
+          aria-label="System overview: scene, robot and config go into AgriVLA-Sim, which outputs a robot dataset in LeRobot v3.0"
+        >
+          <button class="system-input input-scene" type="button">
+            <span class="input-visual scene-stack">
+              <img src="assets/img/system/scene-palms.jpg" alt="" loading="lazy" />
+              <img src="assets/img/system/scene-greenhouse.jpg" alt="" loading="lazy" />
+              <img src="assets/img/system/scene-farm.jpg" alt="Example scene" loading="lazy" />
+            </span>
+            <code>scene.usd</code>
+          </button>
+          <button class="system-input input-robot" type="button">
+            <span class="input-visual"><img src="assets/img/system/robot.png" alt="Robot" loading="lazy" /></span>
+            <code>robot.usd</code>
+          </button>
+          <button class="system-input input-config" type="button">
+            <span class="input-visual"><pre class="config-code" aria-label="Example config"></pre></span>
+            <code>config.yaml</code>
+          </button>
+          <div class="system-core" tabindex="0">
+            <span class="arrow-down" aria-hidden="true"></span><span class="arrow-down" aria-hidden="true"></span
+            ><span class="arrow-down" aria-hidden="true"></span>
+            <strong>AgriVLA-Sim</strong>
+            <span class="system-stages">conditions &rarr; schedule &rarr; run and record</span>
+          </div>
+          <span class="arrow-right" aria-hidden="true"></span>
+          <div class="system-output" tabindex="0">
+            <span class="episode-grid"
+              ><img src="assets/img/system/episode-0.jpg" alt="" loading="lazy" /><img
+                src="assets/img/system/episode-1.jpg"
+                alt=""
+                loading="lazy" /><img src="assets/img/system/episode-2.jpg" alt="" loading="lazy" /><img
+                src="assets/img/system/episode-3.jpg"
+                alt=""
+                loading="lazy" /><img src="assets/img/system/episode-4.jpg" alt="" loading="lazy" /><img
+                src="assets/img/system/episode-5.jpg"
+                alt=""
+                loading="lazy" /><img src="assets/img/system/episode-6.jpg" alt="" loading="lazy" /><img
+                src="assets/img/system/episode-7.jpg"
+                alt=""
+                loading="lazy" /><img src="assets/img/system/episode-8.jpg" alt="" loading="lazy"
+            /></span>
+            <span class="output-label"><b>Robot dataset</b><code>LeRobot v3.0</code></span>
+          </div>
+        </figure>
+        <ol class="steps">
+          <li>
+            <h3>Bring your scene</h3>
+            <p>Import your Isaac Sim scene, or start from an example.</p>
+          </li>
+          <li>
+            <h3>Choose your robot</h3>
+            <p>Add any robot with its own controller and cameras.</p>
+          </li>
+          <li>
+            <h3>Add conditions</h3>
+            <p>Set ranges and seeds for each condition you add.</p>
+          </li>
+          <li>
+            <h3>Collect and export</h3>
+            <p>Record labeled, reproducible episodes in <code>LeRobot v3.0</code>.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section id="examples">
+      <div class="container">
+        <h2>Explore Examples</h2>
+      </div>
+      <div class="example-rows" aria-label="Presets">
+        <div class="example-row">
+          <div class="example-track">
+            <button
+              class="example"
+              type="button"
+              data-example="rainstorm"
+              data-title="Rainstorm"
+              data-scene="Crop field"
+              data-robot="Clearpath Jackal"
+              data-uses="rain wind fog light"
+            >
+              <span class="media loop"
+                ><video muted loop playsinline preload="metadata">
+                  <source src="assets/media/examples/rainstorm.mp4" type="video/mp4" /></video
+              ></span>
+              <span class="example-name">Rainstorm</span>
+            </button>
+            <button
+              class="example"
+              type="button"
+              data-example="sandstorm"
+              data-title="Sandstorm"
+              data-scene="Date palm farm"
+              data-robot="LIMO with myCobot"
+              data-uses="dust wind light"
+            >
+              <span class="media loop"
+                ><video muted loop playsinline preload="metadata">
+                  <source src="assets/media/examples/sandstorm.mp4" type="video/mp4" /></video
+              ></span>
+              <span class="example-name">Sandstorm</span>
+            </button>
+            <button
+              class="example"
+              type="button"
+              data-example="morning_fog"
+              data-title="Morning Fog"
+              data-scene="Greenhouse"
+              data-robot="Nova Carter"
+              data-uses="fog light"
+            >
+              <span class="media loop"
+                ><video muted loop playsinline preload="metadata">
+                  <source src="assets/media/examples/morning-fog.mp4" type="video/mp4" /></video
+              ></span>
+              <span class="example-name">Morning Fog</span>
+            </button>
+          </div>
+        </div>
+        <div class="example-row reverse">
+          <div class="example-track">
+            <button
+              class="example"
+              type="button"
+              data-example="golden_hour"
+              data-title="Golden Hour"
+              data-scene="Flower field"
+              data-robot="LIMO with myCobot"
+              data-uses="light dust"
+            >
+              <span class="media loop"
+                ><video muted loop playsinline preload="metadata">
+                  <source src="assets/media/examples/golden-hour.mp4" type="video/mp4" /></video
+              ></span>
+              <span class="example-name">Golden Hour</span>
+            </button>
+            <button
+              class="example"
+              type="button"
+              data-example="night_shift"
+              data-title="Night Shift"
+              data-scene="Orchard"
+              data-robot="AgileX Limo"
+              data-uses="light camera"
+            >
+              <span class="media loop"
+                ><video muted loop playsinline preload="metadata">
+                  <source src="assets/media/examples/night-shift.mp4" type="video/mp4" /></video
+              ></span>
+              <span class="example-name">Night Shift</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="example-info" id="example-info" hidden>
+          <div class="info-head"><h3 id="info-title"></h3></div>
+          <div class="info-body">
+            <div class="info-group">
+              <h4>Built from</h4>
+              <div class="info-uses" id="info-uses"></div>
+              <p class="info-where" id="info-where"></p>
+            </div>
+            <div class="info-group">
+              <h4>Config</h4>
+              <pre><code id="info-config"></code></pre>
+              <div class="copy-row">
+                <button class="copy" type="button" data-copy="info-config">Copy</button>
+                <p class="soon" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="docs" class="band">
+      <div class="container text center">
+        <h2>Documentation</h2>
+        <p>Setup, presets, and how to add your own conditions, scenes and robots.</p>
+        <div class="buttons">
+          <button
+            class="btn"
+            type="button"
+            data-soon="The documentation will be available soon."
+            data-target="soon-docs"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zm16 0h-4a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h5z" /></svg
+            >Read the docs
+          </button>
+        </div>
+        <p class="soon" id="soon-docs" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+    <section id="citation">
+      <div class="container text">
+        <div class="bib-head">
+          <h2>BibTeX</h2>
+          <button class="copy" type="button" id="copy">Copy</button>
+        </div>
+        <pre id="bib"><code>@misc{agrivlasim2026,
+  title  = {AgriVLA-Sim: Simulating the Field for
+            Agricultural Robot Learning},
+  author = {To be added},
+  year   = {2026},
+  note   = {Project page}
+}</code></pre>
+      </div>
+    </section>
+
+    <dialog class="condition-view" id="condition-view" aria-labelledby="view-title">
+      <button class="view-close" type="button" aria-label="Close">&times;</button>
+      <div class="view-media media"></div>
+      <div class="view-body">
+        <h3 id="view-title"></h3>
+        <div class="view-details"></div>
+      </div>
+    </dialog>
+
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
